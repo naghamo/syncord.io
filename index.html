@@ -995,5 +995,20 @@
 </script>
 <!-- GoatCounter: private visit counts. dashboard: naghamo.goatcounter.com -->
 <script data-goatcounter="https://naghamo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- Link-click counter: each click on a link shows up in GoatCounter as an event -->
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href]');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var label = (a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim() || a.href;
+  var person = a.closest('.person');
+  var who = person ? person.querySelector('.name').textContent.trim() : '';
+  window.goatcounter.count({
+    path: 'SyncOrd click: ' + label + (who ? ' (' + who + ')' : ''),
+    title: a.href,
+    event: true
+  });
+});
+</script>
 </body>
 </html>
